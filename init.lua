@@ -8,6 +8,7 @@ map("<space>E", ":Explore<CR>") -- Quick open files
 map("<space>c", function() local c = vim.fn.input('') vim.cmd('noswapfile vnew') vim.bo.buftype, vim.bo.bufhidden = 'nofile', 'wipe' vim.api.nvim_buf_set_lines(0, 0, -1, false, vim.fn.systemlist(c)) end)
 map("<space>g", ":sil grep! ")  -- Grep thru files
 map('=', function() vim.lsp.buf.format({ async = true }) end)
+map('+', function() vim.cmd('RenderMarkdown buf_toggle') end)
 
 -- Allow Esc to close quick fix
 vim.api.nvim_create_autocmd("FileType", { pattern = "qf", callback = function() vim.keymap.set('n', '<Esc>', '<cmd>cclose<cr>', { buffer = true, silent = true, }) end, })
@@ -16,8 +17,8 @@ vim.api.nvim_create_autocmd("FileType", { pattern = "qf", callback = function() 
 vim.api.nvim_create_autocmd('QuickFixCmdPost', { pattern = 'grep', command = 'cwindow' })
 
 -- Clangd requried for arduino to work.
-local lsps = {  "basedpyright", "ts_ls", "ast_grep", "arduino_language_server", "clangd", "bashls", 'rust_analyzer' } 
-local enabled_langs = { 'cpp', 'c', 'javascript', 'typescript', 'python', 'lua', 'bash', 'rust', 'dart' } 
+local lsps = {  "basedpyright", "ts_ls", "ast_grep", "arduino_language_server", "clangd", "bashls", 'rust_analyzer', 'kotlin_lsp' } 
+local enabled_langs = { 'cpp', 'c', 'javascript', 'typescript', 'python', 'lua', 'bash', 'rust', 'dart', 'kotlin', 'kt', 'go' } 
 local plugins = {
     { src = 'https://github.com/nvim-treesitter/nvim-treesitter',           name = 'nvim-treesitter' },
     { src = 'https://github.com/neovim/nvim-lspconfig',                     name = 'lspconfig', config = 'no'},
